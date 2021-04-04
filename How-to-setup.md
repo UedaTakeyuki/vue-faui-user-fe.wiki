@@ -139,3 +139,28 @@ const router =  new Router({
 ```
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
+
+# 5. At your ``Navbar.vue`` file, import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and set ``AccountRoutes.menuItem`` into links.
+By this step, the ``Account`` menu get available in your navigation drawer as follows:
+
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.20.52.png" width="30%">
+
+An example implementation is as follows:
+
+```vue
+<script>
+import {AccountRoutes} from 'vue-faui-user-fe/'
+export default {
+  data: () => ({
+    drawer: false,
+    links: [
+      { icon: 'home', text: 'Home', route: '/'},
+      AccountRoutes.menuItem,
+    ]
+  }),
+}
+</script>
+```
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/Navbar.vue).
+
