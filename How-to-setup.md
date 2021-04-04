@@ -84,7 +84,8 @@ export default {
     AccountRoutes.init()
   }
 };
-</script>```
+</script>
+```
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
 
