@@ -1,0 +1,1 @@
+the ``firebase.auth.EmailAuthProvider`` value of globally shared ``$firebase`` get be null inside our package despite other values seem no problem. Any ideas on this issue are welcome, thank you for your help!
