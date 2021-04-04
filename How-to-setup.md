@@ -1,4 +1,4 @@
-### 1. initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase** at ``main.js`` on your vue app
+# 1. initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase** at ``main.js`` on your vue app
 
 Set the firebase app object initialized at the very first of your to **Vue.prototype.$firebase** for enable to be used by the inside of this package. For example:
 
@@ -31,7 +31,7 @@ Note that initialization of the firebase app can be available only **one time**,
 
 Please refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
 
-### 2. Copy **Login.vue** and **EmailVerificationRequest.vue* in your app
+# 3. Copy **Login.vue** and **EmailVerificationRequest.vue** in your app
 
 Due to [technically unresolved issues](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/unresouved-technical-issue), we can't get success to include the following vue components which are required for login authentication into our package.
 
