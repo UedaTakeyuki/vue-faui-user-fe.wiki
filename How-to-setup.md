@@ -89,6 +89,7 @@ export default {
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
 
 # 4. At your ``router.js`` file, import ``{ AccountRoutes}`` from "vue-faui-user-fe" and expand AccountRoutes.routes into your ``routes`` array.
+
 By this step, the following routes related to account management get available.
 
 - path: '/account', name: 'account', The view for front menu of account
