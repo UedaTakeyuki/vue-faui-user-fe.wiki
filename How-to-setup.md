@@ -41,7 +41,7 @@ For now, copy them from the following repositories to your application from:
 
 ``https://github.com/UedaTakeyuki/vue-faui-user-fe/tree/main/src/components``
 
-
+As for the destination to the copy, every place is available as long as under ``src`` folder of your application project.
 
 
 
