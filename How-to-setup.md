@@ -1,4 +1,4 @@
-# 1. initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase** at ``main.js`` on your vue app
+# 1. At your ``main.js``, initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase**
 
 Set the firebase app object initialized at the very first of your to **Vue.prototype.$firebase** for enable to be used by the inside of this package. For example:
 
@@ -29,9 +29,9 @@ The $firebase, which has been initialized, is intended to be used by the compone
 
 Note that initialization of the firebase app can be available only **one time**, second time initialization must be caused an error. So, initialized firebase app should be pathed to components like this manner.
 
-Please refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
 
-# 3. Copy **Login.vue** and **EmailVerificationRequest.vue** in your app
+# 2. Copy **Login.vue** and **EmailVerificationRequest.vue** in your app
 
 Due to [technically unresolved issues](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/unresouved-technical-issue), we can't get success to include the following vue components which are required for login authentication into our package.
 
@@ -46,24 +46,40 @@ As for the destination to the copy, every place is available as long as under ``
 
 I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
-### Customize configuration
-See [Configuration Reference](https://cli.vuejs.org/config/).
+# 3. At your ``App.vue`` file, 
+Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.init()`` at created timing. By calling AccountRoutes.init(), following Global variables get available in your app.
 
-## Running Site
-https://koshinto.uedasoft.com/
+- $isLogin: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
+- $isEmailVerified: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with verified email address.
+- $displayName: string, the initial value is ``""``, get be the firebase auth display name when user logged in.
+- $user_email: string, the initial value is ``""``, get be the firebase auth user email addresswhen user logged in.
+- $user_id: string, the initial value is ``""``, get be the firebase auth user idwhen user logged in.
 
-## Settings
+Import ``Login`` mentioned above previous section and use ``<Login />`` at the template.
+By ``<Login />``, **login UI** and **Email verification request UI** will be displayed as needed, and the global variables related to the login mentioned above are set.
 
-### Firebase
-1. Pass firebase configration by environment variables as follows:
-- VUE_APP_apiKey
-- VUE_APP_authDomain
-- VUE_APP_databaseURL
-- VUE_APP_projectId
-- VUE_APP_storageBucket
-- VUE_APP_messagingSenderId
-- VUE_APP_appId
+Exsample implementation is as follows:
 
-You can use .env.local file on the top of local environment, or Server environment.
+```vue
+<template>
+  <v-app>
+    <Login/>
+    <v-content>
+      <router-view/>
+    </v-content>
+  </v-app>
+</template>
 
-2. Add the domain on which this this application running, to the white list of firebase auth. Detail is as [here](https://qiita.com/UedaTakeyuki/items/f2553f540b0bf145177b).
+<script>
+import {AccountRoutes} from 'vue-faui-user-fe/'
+import Login from '@/components/Login'
+export default {
+  name: 'App',
+  components: { Navbar, Login },
+  created(){
+    AccountRoutes.init()
+  }
+};
+</script>```
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
