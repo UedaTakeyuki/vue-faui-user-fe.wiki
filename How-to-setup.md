@@ -93,18 +93,24 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 
 By this step, the following routes related to account management get available.
 
-## path: '/account', name: 'account', The view for front menu of account
+- path: '/account', name: 'account', The view for front menu of account
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.04.png" width="30%">
-## path: '/changeemail',name: 'changeemail',
+
+- path: '/changeemail',name: 'changeemail',
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.14.png" width="30%">
-## path: '/changename',name: 'changename',
+
+- path: '/changename',name: 'changename',
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.31.png" width="30%">
-## path: '/newpassword',name: 'newpassword',
+
+- path: '/newpassword',name: 'newpassword',
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.43.png" width="30%">
-## path: '/signout',name: 'signout',
+
+- path: '/signout',name: 'signout',
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.53.png" width="30%">
-## path: '/deleteaccount',name: 'deleteaccount',
+
+- path: '/deleteaccount',name: 'deleteaccount',
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.22.06.png" width="30%">
+
 
 An example implementation is as follows:
 
