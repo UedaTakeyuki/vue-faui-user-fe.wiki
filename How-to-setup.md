@@ -26,23 +26,22 @@ new Vue({
 
 The $firebase, which has been initialized, is intended to be used by the components.
 
-Note that initialization of the firebase app can be available only **one time**, second time initialization must be caused an error. So, initialized firebase app shoud be pathed to componets like this manner.
+Note that initialization of the firebase app can be available only **one time**, second time initialization must be caused an error. So, initialized firebase app should be pathed to components like this manner.
 
-Please refer a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
+Please refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
 
 ### 2. Copy **Login.vue** and **EmailVerificationRequest.vue* in your app
 
-Due to technically unresolved issues, we can't get success to include the following vue components which are required for login authentication into our package.
+Due to [technically unresolved issues](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/unresouved-technical-issue), we can't get success to include the following vue components which are required for login authentication into our package.
 
 - Login.vue
 - EmailVerificationRequest.vue
 
-For now, copy them from the following repositories to your application.
+For now, copy them from the following repositories to your application from:
 
-- from: 
+``https://github.com/UedaTakeyuki/vue-faui-user-fe/tree/main/src/components``
 
 
-By the way, the detail of the unresouved technical issue mentioned above is, the value ``firebase.auth.EmailAuthProvider`` of **$firebase** mentioned last section get **null** inside our package despite other values seem no problem. Any ideas on this issue are welcome, thank you for your help! 
 
 
 
