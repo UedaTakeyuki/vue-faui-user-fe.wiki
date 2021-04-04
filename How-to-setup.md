@@ -46,8 +46,10 @@ As for the destination to the copy, every place is available as long as under ``
 
 I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
-# 3. At your ``App.vue`` file, 
-Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.init()`` at created timing. By calling AccountRoutes.init(), following Global variables get available in your app.
+# 3. At your ``App.vue`` file
+## 3.1 Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.init()`` at created timing. 
+
+By calling AccountRoutes.init(), following Global variables get available in your app.
 
 - $isLogin: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
 - $isEmailVerified: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with verified email address.
@@ -55,10 +57,12 @@ Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.ini
 - $user_email: string, the initial value is ``""``, get be the firebase auth user email addresswhen user logged in.
 - $user_id: string, the initial value is ``""``, get be the firebase auth user idwhen user logged in.
 
-Import ``Login`` mentioned above previous section and use ``<Login />`` at the template.
+
+## 3.2 Import ``Login`` mentioned above previous section and use ``<Login />`` at the template.
 By ``<Login />``, **login UI** and **Email verification request UI** will be displayed as needed, and the global variables related to the login mentioned above are set.
 
-Exsample implementation is as follows:
+## 3.3 Exsample implementation
+As follows:
 
 ```vue
 <template>
