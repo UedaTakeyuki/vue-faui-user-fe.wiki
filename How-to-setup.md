@@ -87,3 +87,39 @@ export default {
 </script>```
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
+
+# 4. At your ``router.js`` file, import ``{ AccountRoutes}`` from "vue-faui-user-fe" and expand AccountRoutes.routes into your ``routes`` array.
+By this step, the following routes related to account management get available.
+
+- path: '/account', name: 'account', The view for front menu of account
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.04.png" width="30%">
+- 
+- 
+
+An example implementation is as follows:
+
+```vue
+import Vue from 'vue'
+import Router from 'vue-router'
+import Home from './views/Home.vue'
+import { AccountRoutes} from "vue-faui-user-fe"
+
+Vue.use(Router)
+
+//export default new Router({
+const router =  new Router({
+  mode: 'history',
+  base: process.env.BASE_URL,
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: Home
+    },
+      // account
+    ...AccountRoutes.routes,
+  ]
+})
+```
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
