@@ -23,6 +23,7 @@ new Vue({
   render: h => h(App)
 }).$mount('#app')
 ```
+You can pass the values to ``process.env`` by [.env file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) on your local environment, or [Netlify Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/?_ga=2.200091182.10426309.1617511562-26118361.1617511562) for example.
 
 The $firebase, which has been initialized, is intended to be used by the components.
 
@@ -41,9 +42,9 @@ For now, copy them from the following repositories to your application from:
 
 ``https://github.com/UedaTakeyuki/vue-faui-user-fe/tree/main/src/components``
 
-As for the destination to the copy, every place is available as long as under ``src`` folder of your application project.
+As for the destination to the copy, every place is available as long as under ``src`` folder of your application project, for example, under ``src/components``
 
-
+I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
 ### Customize configuration
 See [Configuration Reference](https://cli.vuejs.org/config/).
