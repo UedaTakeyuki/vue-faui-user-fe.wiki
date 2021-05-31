@@ -1,1 +1,165 @@
-aaa
+# 1. At your ``main.js``, initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase**
+
+Set the firebase app object initialized at the very first of your to **Vue.prototype.$firebase** for enable to be used by the inside of this package. For example:
+
+```vue{13}
+import firebase from 'firebase'
+
+const firebaseConfig = {
+  apiKey: process.env.VUE_APP_apiKey,
+  authDomain: process.env.VUE_APP_authDomain,
+  databaseURL: process.env.VUE_APP_databaseURL,
+  projectId: process.env.VUE_APP_projectId,
+  storageBucket: process.env.VUE_APP_storageBucket,
+  messagingSenderId: process.env.VUE_APP_messagingSenderId,
+  appId: process.env.VUE_APP_appId,
+};
+
+Vue.prototype.$firebase = firebase.initializeApp(firebaseConfig);
+
+new Vue({
+  router,
+  vuetify,
+  render: h => h(App)
+}).$mount('#app')
+```
+You can pass the values to ``process.env`` by [.env file](https://cli.vuejs.org/guide/mode-and-env.html#environment-variables) on your local environment, or [Netlify Build environment variables](https://docs.netlify.com/configure-builds/environment-variables/?_ga=2.200091182.10426309.1617511562-26118361.1617511562) for example.
+
+The $firebase, which has been initialized, is intended to be used by the components.
+
+Note that initialization of the firebase app can be available only **one time**, second time initialization must be caused an error. So, initialized firebase app should be pathed to components like this manner.
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
+
+# 2. Copy **Login.vue** and **EmailVerificationRequest.vue** in your app
+
+Due to [technically unresolved issues](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/unresouved-technical-issue), we can't get success to include the following vue components which are required for login authentication into our package.
+
+- Login.vue
+- EmailVerificationRequest.vue
+
+For now, copy them from the following repositories to your application from:
+
+``https://github.com/UedaTakeyuki/vue-faui-user-fe/tree/main/src/components``
+
+As for the destination to the copy, every place is available as long as under ``src`` folder of your application project, for example, under ``src/components``
+
+I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
+
+# 3. At your ``App.vue`` file
+## 3.1 Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.init()`` at created timing. 
+
+By calling AccountRoutes.init(), following Global variables get available in your app.
+
+- $isLogin: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
+- $isEmailVerified: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with verified email address.
+- $displayName: string, the initial value is ``""``, get be the firebase auth display name when user logged in.
+- $user_email: string, the initial value is ``""``, get be the firebase auth user email addresswhen user logged in.
+- $user_id: string, the initial value is ``""``, get be the firebase auth user idwhen user logged in.
+
+
+## 3.2 Import ``Login`` mentioned above previous section and use ``<Login />`` at the template.
+By ``<Login />``, **login UI** and **Email verification request UI** will be displayed as needed, and the global variables related to the login mentioned above are set.
+
+## 3.3 Exsample implementation
+As follows:
+
+```vue
+<template>
+  <v-app>
+    <Login/>
+    <v-content>
+      <router-view/>
+    </v-content>
+  </v-app>
+</template>
+
+<script>
+import {AccountRoutes} from 'vue-faui-user-fe/'
+import Login from '@/components/Login'
+export default {
+  name: 'App',
+  components: { Navbar, Login },
+  created(){
+    AccountRoutes.init()
+  }
+};
+</script>
+```
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
+
+# 4. At your ``router.js`` file, import ``{ AccountRoutes}`` from "vue-faui-user-fe" and expand AccountRoutes.routes into your ``routes`` array.
+
+By this step, the following routes related to account management get available.
+
+- path: '/account', name: 'account', The view for front menu of account
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.04.png" width="30%">
+
+- path: '/changeemail',name: 'changeemail',
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.14.png" width="30%">
+
+- path: '/changename',name: 'changename',
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.31.png" width="30%">
+
+- path: '/newpassword',name: 'newpassword',
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.43.png" width="30%">
+
+- path: '/signout',name: 'signout',
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.21.53.png" width="30%">
+
+- path: '/deleteaccount',name: 'deleteaccount',
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.22.06.png" width="30%">
+
+
+An example implementation is as follows:
+
+```vue
+import Vue from 'vue'
+import Router from 'vue-router'
+import Home from './views/Home.vue'
+import { AccountRoutes} from "vue-faui-user-fe"
+
+Vue.use(Router)
+
+//export default new Router({
+const router =  new Router({
+  mode: 'history',
+  base: process.env.BASE_URL,
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: Home
+    },
+      // account
+    ...AccountRoutes.routes,
+  ]
+})
+```
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
+
+# 5. At your ``Navbar.vue`` file, import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and set ``AccountRoutes.menuItem`` into links.
+By this step, the ``Account`` menu get available in your navigation drawer as follows:
+
+<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.20.52.png" width="30%">
+
+An example implementation is as follows:
+
+```vue
+<script>
+import {AccountRoutes} from 'vue-faui-user-fe/'
+export default {
+  data: () => ({
+    drawer: false,
+    links: [
+      { icon: 'home', text: 'Home', route: '/'},
+      AccountRoutes.menuItem,
+    ]
+  }),
+}
+</script>
+```
+
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/Navbar.vue).
