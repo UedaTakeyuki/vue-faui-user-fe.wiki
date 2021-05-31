@@ -15,7 +15,8 @@ const firebaseConfig = {
   appId: process.env.VUE_APP_appId,
 };
 
-Vue.prototype.$firebase = firebase.initializeApp(firebaseConfig);
+firebase.initializeApp(firebaseConfig);
+Vue.prototype.$firebase = firebase;
 
 new Vue({
   router,
