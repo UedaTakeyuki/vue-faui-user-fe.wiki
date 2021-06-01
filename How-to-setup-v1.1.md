@@ -119,11 +119,10 @@ In Case your Login component is package internal as mentioned in section 2.1, yo
 
 <script>
 import {AccountRoutes, Login} from 'vue-faui-user-fe'
-import {Navbar} from 'vuetify-nav'
 //import Login from '@/components/Login'
 export default {
   name: 'App',
-  components: { Navbar, Login },
+  components: {Login},
   created(){
     AccountRoutes.init()
   }
@@ -145,11 +144,10 @@ In Case your Login component is copied as mentioned in section 2.2, your Login c
 
 <script>
 import {AccountRoutes/*, Login*/} from 'vue-faui-user-fe'
-import {Navbar} from 'vuetify-nav'
 import Login from '@/components/Login'
 export default {
   name: 'App',
-  components: { Navbar, Login },
+  components: {Login},
   created(){
     AccountRoutes.init()
   }
