@@ -2,6 +2,7 @@
 
 Initialize firebase instance at the very first of your ``main.js`` and set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
 
+## sample main.js
 ```vue{13}
 import firebase from 'firebase'
 
