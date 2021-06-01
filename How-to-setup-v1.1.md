@@ -1,6 +1,8 @@
 # 1. At your ``main.js``, initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase**
 
-Initialize firebase instance at the very first of your ``main.js`` and set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
+Initialize firebase instance by your [^1] at the very first of your ``main.js`` and set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
+
+[^1:] refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
 
 ### sample main.js
 ```vue{13}
