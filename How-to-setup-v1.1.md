@@ -1,4 +1,4 @@
-# 1. At your ``main.js``, initialize **firebase** and set it to an instance property
+# 1. On your ``main.js`` file, initialize **firebase** and set it to an instance property
 
 Initialize firebase instance by your **Firebase Config Object**<sup>[1](#myfootnote1)</sup> at the very first of your ``main.js``. Then set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
 
@@ -100,7 +100,7 @@ As for the destination to the copy, every place is available as long as under ``
 
 I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
-# 3. Set Login component at your ``App.vue`` file
+# 3. Set Login component on your ``App.vue`` file
 
 Import ``{AccountRoutes}`` from 'vue-faui-user-fe' and call ``AccountRoutes.init()`` at created timing. Import Login and set ``<Login/>`` avobe the ``<v-content>``
 
