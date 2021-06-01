@@ -52,7 +52,7 @@ Just one additional required to last section, not only the firebase instance but
 ### sample main.js
 ```vue{13}
 import firebase from 'firebase'
-import 
+import * as firebaseui from 'firebaseui'
 
 const firebaseConfig = {
   apiKey: process.env.VUE_APP_apiKey,
