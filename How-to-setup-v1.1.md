@@ -164,7 +164,7 @@ After ``AccountRoutes.init()`` will be called, the following variables get avail
 - $user_email: string, the initial value is ``""``, get be the firebase auth user email address when user logged in.
 - $user_id: string, the initial value is ``""``, get be the firebase auth user id when user logged in.
 
-You can refer to these in your application through vue [refs special attribute](https://vuejs.org/v2/api/#ref), for example, in case you **referred** Login component as **login** as following,
+You can refer to these in your application through vue's [refs special attribute](https://vuejs.org/v2/api/#ref), for example, in case you **referred** Login component as **login** as following,
 
 ```vue
 <Login ref="login"/>
