@@ -101,7 +101,41 @@ As for the destination to the copy, every place is available as long as under ``
 I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
 # 3. Set Login component at your ``App.vue`` file
-## 3.1 Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.init()`` at created timing. 
+## 3.1 Import ``{AccountRoutes}`` from 'vue-faui-user-fe' and call ``AccountRoutes.init()`` at created timing. Import Login and set ``<Login/>`` avobe the ``<v-content>``
+
+In Case your Login component is package internal as mentioned in section 2.1, your Login component should be imported from ``vue-faui-user-fe`` as follow:
+
+### sample APP.vue with package internal Login component
+```vue
+<template>
+  <v-app>
+    <Login/>
+    <v-content>
+      <router-view></router-view>
+    </v-content>
+  </v-app>
+</template>
+
+<script>
+import {AccountRoutes} from 'vue-faui-user-fe'
+import {Navbar} from 'vuetify-nav'
+//import Login from '@/components/Login'
+export default {
+  name: 'App',
+  components: { Navbar, Login },
+  data: () => ({
+        links: [
+      { icon: 'home', text: 'Home', route: '/'},
+      AccountRoutes.menuItem,
+      PurchaseRoutes.menuItem,
+    ]
+  }),
+  created(){
+    AccountRoutes.init()
+  }
+};
+</script>
+```
 
 By calling AccountRoutes.init(), following Global variables get available in your app.
 
