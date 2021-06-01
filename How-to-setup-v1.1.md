@@ -41,8 +41,8 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 
 V1.1 or later, there are 2 possible way to setup Login component as 
 
-- [Use package internal Login component.]()
-- [Use copied Login component.]()
+- [Use package internal Login component.](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/How-to-setup-v1.1#21-use-package-internal-login-component)
+- [Use copied Login component.](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/How-to-setup-v1.1#21-use-copied-login-component)
 
 ## 2.1 Use package internal Login component.
 
