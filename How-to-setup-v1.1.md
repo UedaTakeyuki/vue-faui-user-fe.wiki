@@ -6,6 +6,7 @@ Initialize firebase instance by your **Firebase Config Object**<sup>[1](#myfootn
 
 ### sample main.js
 ```vue{13}
+// import firebase
 import firebase from 'firebase'
 
 const firebaseConfig = {
@@ -18,7 +19,10 @@ const firebaseConfig = {
   appId: process.env.VUE_APP_appId,
 };
 
-Vue.prototype.$firebase = firebase.initializeApp(firebaseConfig);
+// initialize firebase
+firebase.initializeApp(firebaseConfig);
+// set firebase to an instance property
+Vue.prototype.$firebase = firebase
 
 new Vue({
   router,
@@ -51,7 +55,9 @@ Just one additional required to last section, not only the firebase instance but
 
 ### sample main.js
 ```vue{13}
+// import firebase
 import firebase from 'firebase'
+// import firebaseui
 import * as firebaseui from 'firebaseui'
 
 const firebaseConfig = {
@@ -64,7 +70,12 @@ const firebaseConfig = {
   appId: process.env.VUE_APP_appId,
 };
 
-Vue.prototype.$firebase = firebase.initializeApp(firebaseConfig);
+// initialize firebase
+firebase.initializeApp(firebaseConfig);
+// set firebase to an instance property
+Vue.prototype.$firebase = firebase
+// set firebaseui to an instance property
+Vue.prototype.$firebaseui = firebaseui
 
 new Vue({
   router,
