@@ -57,7 +57,8 @@ Just one additional required to last section, not only the firebase instance but
 ```vue{13}
 // import firebase
 import firebase from 'firebase'
-// import firebaseui
+
+// ***ADDITION*** import firebaseui
 import * as firebaseui from 'firebaseui'
 
 const firebaseConfig = {
@@ -74,7 +75,7 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 // set firebase to an instance property
 Vue.prototype.$firebase = firebase
-// set firebaseui to an instance property
+// ***ADDITION*** set firebaseui to an instance property
 Vue.prototype.$firebaseui = firebaseui
 
 new Vue({
