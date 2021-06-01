@@ -176,6 +176,8 @@ You can refer ``$isLogin`` in your application <script> as follows:
 this.$refs.login.$isLogin
 ```
 
+Note, as mentioned in [refs special attribute](https://vuejs.org/v2/api/#ref), ```$refs is also non-reactive, therefore you should not attempt to use it in templates for data-binding.```
+
 ## 3.2 Import ``Login`` mentioned above previous section and use ``<Login />`` at the template.
 By ``<Login />``, **login UI** and **Email verification request UI** will be displayed as needed, and the global variables related to the login mentioned above are set.
 
