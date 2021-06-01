@@ -181,7 +181,36 @@ Note, as mentioned in [refs special attribute](https://vuejs.org/v2/api/#ref), `
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
 
-# 4. At your ``router.js`` file, import ``{ AccountRoutes}`` from "vue-faui-user-fe" and expand AccountRoutes.routes into your ``routes`` array.
+# 4. On your ``router.js`` file, expand AccountRoutes.routes into your ``routes`` array.
+
+Import AccountRoutes from ``vue-faui-user-fe`` and export AccountRoutes.routes into your ``routes`` array as following:
+
+### sample router.js
+```vue
+import Vue from 'vue'
+import Router from 'vue-router'
+import Home from './views/Home.vue'
+
+// import AccountRoutes
+import { AccountRoutes} from "vue-faui-user-fe"
+
+Vue.use(Router)
+
+const router =  new Router({
+  mode: 'history',
+  base: process.env.BASE_URL,
+  routes: [
+    {
+      path: '/',
+      name: 'home',
+      component: Home
+    },
+
+      // Expand into routes array
+    ...AccountRoutes.routes,
+  ]
+})
+```
 
 By this step, the following routes related to account management get available.
 
@@ -202,56 +231,42 @@ By this step, the following routes related to account management get available.
 
 - path: '/deleteaccount',name: 'deleteaccount',
 <img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.22.06.png" width="30%">
-
-
-An example implementation is as follows:
-
-```vue
-import Vue from 'vue'
-import Router from 'vue-router'
-import Home from './views/Home.vue'
-import { AccountRoutes} from "vue-faui-user-fe"
-
-Vue.use(Router)
-
-//export default new Router({
-const router =  new Router({
-  mode: 'history',
-  base: process.env.BASE_URL,
-  routes: [
-    {
-      path: '/',
-      name: 'home',
-      component: Home
-    },
-      // account
-    ...AccountRoutes.routes,
-  ]
-})
-```
-
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/router.js).
 
-# 5. At your ``Navbar.vue`` file, import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and set ``AccountRoutes.menuItem`` into links.
-By this step, the ``Account`` menu get available in your navigation drawer as follows:
+# 5. In case you are using [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) add **Account** menu into Navigation.
+The account settings menu provided by **vue-faui-user-fe** can be merged into [vuetify-nav](https://www.npmjs.com/package/vuetify-nav) by just adding ``AccountRoutes.menuItem`` into **links** data on your ``App.vue`` file as follow:
 
-<img src="https://github.com/UedaTakeyuki/vue-faui-user-fe/blob/main/img/ss.2021-04-03%2020.20.52.png" width="30%">
-
-An example implementation is as follows:
-
+### sample App.vue
 ```vue
+<template>
+  <v-app>
+    <Navbar titleStr="Demo App" :links="links">
+    </Navbar>
+    <Login ref="login"/>
+    <v-content>
+      <router-view></router-view>
+    </v-content>
+  </v-app>
+</template>
+
 <script>
-import {AccountRoutes} from 'vue-faui-user-fe/'
+import {AccountRoutes, PurchaseRoutes, Login} from 'vue-faui-user-fe'
+import {Navbar} from 'vuetify-nav'
+//import Login from '@/components/Login'
 export default {
+  name: 'App',
+  components: { Navbar, Login },
   data: () => ({
-    drawer: false,
-    links: [
+        links: [
       { icon: 'home', text: 'Home', route: '/'},
       AccountRoutes.menuItem,
     ]
   }),
-}
+  created(){
+    AccountRoutes.init()
+  }
+};
 </script>
 ```
 
-Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/Navbar.vue).
+Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/App.vue).
