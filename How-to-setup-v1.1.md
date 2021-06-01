@@ -2,9 +2,7 @@
 
 Initialize firebase instance by your <sup>[1](#myfootnote1)</sup> at the very first of your ``main.js`` and set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
 
-[^1]: refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
 
-<a name="myfootnote1">1</a>: Footnote content goes here
 
 ### sample main.js
 ```vue{13}
@@ -35,6 +33,9 @@ The $firebase, which has been initialized, is intended to be used by the compone
 Note that initialization of the firebase app can be available only **one time**, second time initialization must be caused an error. So, initialized firebase app should be pathed to components like this manner.
 
 Refer to a real implementation on a [sample project](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/main.js#L33).
+
+<a name="myfootnote1">1</a>: Refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
+
 
 # 2. Copy **Login.vue** and **EmailVerificationRequest.vue** in your app
 
