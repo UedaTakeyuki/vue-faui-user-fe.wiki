@@ -117,19 +117,38 @@ In Case your Login component is package internal as mentioned in section 2.1, yo
 </template>
 
 <script>
-import {AccountRoutes} from 'vue-faui-user-fe'
+import {AccountRoutes, Login} from 'vue-faui-user-fe'
 import {Navbar} from 'vuetify-nav'
 //import Login from '@/components/Login'
 export default {
   name: 'App',
   components: { Navbar, Login },
-  data: () => ({
-        links: [
-      { icon: 'home', text: 'Home', route: '/'},
-      AccountRoutes.menuItem,
-      PurchaseRoutes.menuItem,
-    ]
-  }),
+  created(){
+    AccountRoutes.init()
+  }
+};
+</script>
+```
+In Case your Login component is copied as mentioned in section 2.2, your Login component should be imported from your copied path (ex: /src/components) as follow:
+
+### sample APP.vue with package internal Login component
+```vue
+<template>
+  <v-app>
+    <Login/>
+    <v-content>
+      <router-view></router-view>
+    </v-content>
+  </v-app>
+</template>
+
+<script>
+import {AccountRoutes/*, Login*/} from 'vue-faui-user-fe'
+import {Navbar} from 'vuetify-nav'
+import Login from '@/components/Login'
+export default {
+  name: 'App',
+  components: { Navbar, Login },
   created(){
     AccountRoutes.init()
   }
@@ -137,14 +156,25 @@ export default {
 </script>
 ```
 
-By calling AccountRoutes.init(), following Global variables get available in your app.
+After ``AccountRoutes.init()`` will be called, the following variables get available in the component.
 
 - $isLogin: boolean, the initial value is ``false``, get be ``true`` when user logged in by firebase auth, get be ``false`` when user logged out.
-- $isEmailVerified: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with verified email address.
+- $isEmailVerified: boolean, the initial value is ``false``, get be ``true`` when user logged in an account with the verified email address.
 - $displayName: string, the initial value is ``""``, get be the firebase auth display name when user logged in.
-- $user_email: string, the initial value is ``""``, get be the firebase auth user email addresswhen user logged in.
-- $user_id: string, the initial value is ``""``, get be the firebase auth user idwhen user logged in.
+- $user_email: string, the initial value is ``""``, get be the firebase auth user email address when user logged in.
+- $user_id: string, the initial value is ``""``, get be the firebase auth user id when user logged in.
 
+You can refer to these in your application through vue [refs special attribute](https://vuejs.org/v2/api/#ref), for example, in case you **referred** Login component as **login** as following,
+
+```vue
+<Login ref="login"/>
+```
+
+You can refer ``$isLogin`` in your application <script> as follows:
+
+```
+this.$refs.login.$isLogin
+```
 
 ## 3.2 Import ``Login`` mentioned above previous section and use ``<Login />`` at the template.
 By ``<Login />``, **login UI** and **Email verification request UI** will be displayed as needed, and the global variables related to the login mentioned above are set.
