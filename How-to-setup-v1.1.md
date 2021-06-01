@@ -1,4 +1,4 @@
-# 1. At your ``main.js``, initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase**
+# 1. At your ``main.js``, initialize **firebase** and set it to an instance property
 
 Initialize firebase instance by your **Firebase Config Object**<sup>[1](#myfootnote1)</sup> at the very first of your ``main.js``. Then set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
 
@@ -41,7 +41,7 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 <a name="myfootnote1">1</a>: Refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
 
 
-# 2. Login component
+# 2. Prepare Login component
 
 V1.1 or later, there is 2 possible way to set up Login component as follows:
 
@@ -100,7 +100,7 @@ As for the destination to the copy, every place is available as long as under ``
 
 I recommend using ``svn export`` like [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to copy without any miss. Copy [this script](https://github.com/UedaTakeyuki/vue-faui-user-fe-sample/blob/main/src/components/updateLogin.sh) to your ``src/components`` and execute this in a convenient way.
 
-# 3. At your ``App.vue`` file
+# 3. Set Login component at your ``App.vue`` file
 ## 3.1 Import ``{AccountRoutes}`` from 'vue-faui-user-fe/' and call ``AccountRoutes.init()`` at created timing. 
 
 By calling AccountRoutes.init(), following Global variables get available in your app.
