@@ -37,7 +37,16 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 <a name="myfootnote1">1</a>: Refer [firebase document](https://firebase.google.com/docs/web/setup#add-sdks-initialize) for detail.
 
 
-# 2. Copy **Login.vue** and **EmailVerificationRequest.vue** in your app
+# 2. Login component
+
+V1.1 or later, there are 2 possible way to setup Login component as 
+
+- [Use package internal Login component.]()
+- [Use copied Login component.]()
+
+## 2.1 Use package internal Login component.
+
+## 2.2 Use copied Login component.
 
 Due to [technically unresolved issues](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/unresouved-technical-issue), we can't get success to include the following vue components which are required for login authentication into our package.
 
