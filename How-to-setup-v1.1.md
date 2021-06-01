@@ -1,6 +1,6 @@
 # 1. At your ``main.js``, initialize **firebase app** and set it to scope instance property **Vue.prototype.$firebase**
 
-Set the firebase app object initialized at the very first of your to **Vue.prototype.$firebase** for enable to be used by the inside of this package. For example:
+Initialize firebase instance at the very first of your ``main.js`` and set it to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) **$firebase** as **Vue.prototype.$firebase**. For example:
 
 ```vue{13}
 import firebase from 'firebase'
