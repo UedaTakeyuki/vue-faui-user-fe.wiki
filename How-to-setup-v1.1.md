@@ -39,12 +39,39 @@ Refer to a real implementation on a [sample project](https://github.com/UedaTake
 
 # 2. Login component
 
-V1.1 or later, there are 2 possible way to setup Login component as 
+V1.1 or later, there is 2 possible way to set up Login component as follows:
 
 - [Use package internal Login component.](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/How-to-setup-v1.1#21-use-package-internal-login-component)
 - [Use copied Login component.](https://github.com/UedaTakeyuki/vue-faui-user-fe/wiki/How-to-setup-v1.1#21-use-copied-login-component)
 
+The former is simple to use, the latter is simple of internal structure. So I recommend using the former one and try the latter one in case some trouble.
+
 ## 2.1 Use package internal Login component.
+Just one additional required to last section, not only the firebase instance but also the **firebaseui** instance you should set to the vue [Instance Property](https://vuejs.org/v2/cookbook/adding-instance-properties.html) at your ``main.js``. Following is a sample:
+
+### sample main.js
+```vue{13}
+import firebase from 'firebase'
+import 
+
+const firebaseConfig = {
+  apiKey: process.env.VUE_APP_apiKey,
+  authDomain: process.env.VUE_APP_authDomain,
+  databaseURL: process.env.VUE_APP_databaseURL,
+  projectId: process.env.VUE_APP_projectId,
+  storageBucket: process.env.VUE_APP_storageBucket,
+  messagingSenderId: process.env.VUE_APP_messagingSenderId,
+  appId: process.env.VUE_APP_appId,
+};
+
+Vue.prototype.$firebase = firebase.initializeApp(firebaseConfig);
+
+new Vue({
+  router,
+  vuetify,
+  render: h => h(App)
+}).$mount('#app')
+```
 
 ## 2.2 Use copied Login component.
 
